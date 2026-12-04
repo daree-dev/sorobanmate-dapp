@@ -1,4 +1,4 @@
-# Tansu - dApp
+# SorobanMate - dApp
 
 A decentralized application built on Soroban for governance and voting, powered by [Astro](https://astro.build/).
 
