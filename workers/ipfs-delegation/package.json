@@ -1,0 +1,27 @@
+{
+  "name": "ipfs-delegation-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker for dual-provider IPFS uploads",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "test": "vitest run",
+    "deploy:testnet": "wrangler deploy --env testnet",
+    "deploy:production": "wrangler deploy --env production",
+    "test:upload": "bun test-upload.js"
+  },
+  "dependencies": {
+    "@ipld/car": "^6.2.1",
+    "@ipld/dag-pb": "^4.2.0",
+    "@stellar/stellar-sdk": "^17.4.0",
+    "ipfs-car": "^3.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "multiformats": "^14.0.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "type": "module"
+}

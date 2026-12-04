@@ -1,0 +1,39 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        // The target of a Vite alias (astro.config.mjs), never imported.
+        "src/components/nido-passkey-sdk.ts",
+        // Imported with import() from a script in Layout.astro, which knip
+        // does not follow.
+        "src/components/utils/TermsAcceptanceModal.tsx",
+        // The UI kit's public API: pages adopt it piece by piece, and the
+        // design system is built from it.
+        "src/components/ui/index.ts",
+        "scripts/*.{js,ts}",
+        // The journeys and the IPFS stub they start: knip does not load
+        // playwright.config.ts, which needs a deployed local network.
+        "playwright.config.ts",
+        "tests/*.spec.ts",
+        "tests/helpers/ipfs.ts",
+      ],
+      "playwright": false,
+      "project": [
+        "src/**/*.{astro,js,jsx,ts,tsx}",
+        "tests/**/*.ts",
+        "scripts/**",
+      ],
+      // The tsconfig baseUrl: `utils/...` means src/utils/...
+      "paths": { "*": ["./src/*"] },
+      // buffer is the browser polyfill, not Node's module; the other two are
+      // imported from global.css.
+      "ignoreDependencies": ["buffer", "github-markdown-css", "tailwindcss"],
+      "ignoreBinaries": ["jq", "pkill", "rsvg-convert", "ssh-keygen"],
+    },
+  },
+  // pdfcn components, copied as the registry ships them.
+  "ignoreIssues": { "src/components/pdf/**": ["exports", "types"] },
+  // Generated contract bindings.
+  "ignoreWorkspaces": ["packages/tansu"],
+}
